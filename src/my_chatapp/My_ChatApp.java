@@ -77,7 +77,7 @@ public class My_ChatApp {
                 
                 System.out.println("To login");
          
-         System.out.println(" Please enter your name");
+         System.out.println(" Please enter your username");
          String loginUsername = scanner.nextLine();
          
          System.out.println("Please enter your password");
@@ -108,7 +108,7 @@ public class My_ChatApp {
     }
     scanner.close();
 
-    }
+    }//https://apastyle.apa.org/blog/how-to-cite-chatgpt
     
 
 }
