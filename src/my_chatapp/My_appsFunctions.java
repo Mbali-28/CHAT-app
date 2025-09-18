@@ -15,7 +15,7 @@ public class My_appsFunctions {
     // state ,static or nonstatic 
     //data type, identifiers
     // parameters or no parameters
-      private String username;
+      private String username ="";
     private String Password;
     private String cellNumber;
     
@@ -68,12 +68,10 @@ public class My_appsFunctions {
 }
    
       
-   public boolean Registration (String username , String Password, String cellNumber){
-         this.username = username ;
-         this.Password = Password ;
-    this.cellNumber = cellNumber;
+   public boolean Registration (String Eusername , String EPassword, String EcellNumber){
+         
     
-   if (username.equals(username) &&  Password.equals(Password) && cellNumber.equals(cellNumber)) {
+   if (username.equals(Eusername) &&  Password.equals(EPassword) && cellNumber.equals(EcellNumber)) {
      // // Check if entered details match the correct details
         System.out.println("heeyyyy! You have successfully registered ");
         return true;//outputs when the user information is correct

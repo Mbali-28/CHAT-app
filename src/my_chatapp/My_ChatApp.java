@@ -23,7 +23,8 @@ public class My_ChatApp {
         
             // menu, the user must selsect one option
             System.out.println("Press 2 to access app");
-         int choice = scanner.nextInt();   
+         int choice = scanner.nextInt(); 
+         scanner.nextLine();
          
         while(choice != 3)   {
         
@@ -34,14 +35,14 @@ public class My_ChatApp {
         System.out.println("2. login ");
         System.out.println("3. exit ");
         
-        int option = scanner.nextInt();
+        choice = scanner.nextInt();
          scanner.nextLine(); // clear newline left by nextInt
         
          
 
       
            
-        switch(option){ // user must enter the required field
+        switch(choice){ // user must enter the required field
             // switch is used for the 3 options provided
             
             case 1:
@@ -62,11 +63,12 @@ public class My_ChatApp {
         obj.checkCellNumber(cellNumber);
             
       
-             boolean output = obj.Registration(username, Password, cellNumber);
-                System.out.println(output);
+             boolean Registration  = obj.Registration(username, Password, cellNumber);
+                
                 
              
                 
+                        
         break;
 
         
@@ -102,10 +104,11 @@ public class My_ChatApp {
             
             
         } // end of program
-        
+       
     }
-scanner.close();
+    scanner.close();
 
     }
     
+
 }
