@@ -24,7 +24,7 @@ public class My_appsFunctionsNGTest {
     @Test
     public void testCheckValidUsername() {
         Assert.assertTrue(obj.checkUsername("Mba_1"));
-    }// checking if username is entered correctly
+    }// tests correct username  entered 
     
      @Test
     public void testCheckInvalidUsername() {
@@ -37,12 +37,12 @@ public class My_appsFunctionsNGTest {
     @Test
     public void testCheckValidPassword() {
         Assert.assertTrue(obj.checkPassword("Mba28*li"));
-    }
+    }// Tests correct password entered
     
      @Test
     public void testCheckInvalidPassword() {
         Assert.assertFalse(obj.checkPassword("PASS123"));
-    }
+    }// tests incorrect password entered
     
 
     /**
@@ -51,12 +51,12 @@ public class My_appsFunctionsNGTest {
     @Test
     public void testCheckValidCellNumber() {
         Assert.assertTrue(obj.checkCellNumber("+27123456789"));
-    }
+    }// tests correct cell numbeer entered
     
      @Test
     public void testCheckInvalidCellNumber() {
         Assert.assertFalse(obj.checkCellNumber("0123456789"));
-    }
+    }// tests incorrect cell number entered
     
 
     /**
