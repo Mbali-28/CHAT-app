@@ -4,6 +4,7 @@
  */
 package my_chatapp;
 
+import org.testng.Assert;
 import static org.testng.Assert.*;
 import org.testng.annotations.Test;
 
@@ -15,33 +16,56 @@ public class My_appsFunctionsNGTest {
     
     public My_appsFunctionsNGTest() {
     }
-
+ 
+      My_appsFunctions obj = new  My_appsFunctions();
     /**
      * Test of checkUsername method, of class My_appsFunctions.
      */
     @Test
-    public void testCheckUsername() {
-    }
+    public void testCheckValidUsername() {
+        Assert.assertTrue(obj.checkUsername("Mba_1"));
+    }// checking if username is entered correctly
+    
+     @Test
+    public void testCheckInvalidUsername() {
+        Assert.assertFalse(obj.checkUsername("Mbali"));
+    }// testing the incorrect username entered
 
     /**
      * Test of checkPassword method, of class My_appsFunctions.
      */
     @Test
-    public void testCheckPassword() {
+    public void testCheckValidPassword() {
+        Assert.assertTrue(obj.checkPassword("Mba28*li"));
     }
+    
+     @Test
+    public void testCheckInvalidPassword() {
+        Assert.assertFalse(obj.checkPassword("PASS123"));
+    }
+    
 
     /**
      * Test of checkCellNumber method, of class My_appsFunctions.
      */
     @Test
-    public void testCheckCellNumber() {
+    public void testCheckValidCellNumber() {
+        Assert.assertTrue(obj.checkCellNumber("+27123456789"));
     }
+    
+     @Test
+    public void testCheckInvalidCellNumber() {
+        Assert.assertFalse(obj.checkCellNumber("0123456789"));
+    }
+    
 
     /**
      * Test of Registration method, of class My_appsFunctions.
      */
     @Test
     public void testRegistration() {
+        
+        
     }
 
     /**
@@ -52,3 +76,4 @@ public class My_appsFunctionsNGTest {
     }
     
 }
+
