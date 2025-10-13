@@ -1,8 +1,6 @@
 package my_chatapp;
 
 
-import java.io.FileReader;
-import java.io.IOException;
 import java.text.ParseException;
 import javax.swing.JOptionPane;
 //import my_chatapp.Message.JSONArray;
@@ -269,6 +267,7 @@ public String sendMessageAction(int choice) {
 
     }
 }
+
     
 
     
