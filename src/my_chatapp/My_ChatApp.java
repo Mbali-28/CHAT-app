@@ -65,9 +65,7 @@ public class My_ChatApp {
       
              boolean Registration  = obj.Registration(username, Password, cellNumber);
                 
-                
-             
-                
+               
                         
         break;
 
@@ -89,6 +87,9 @@ public class My_ChatApp {
                       if (islogin){
                       System.out.println("You are successfully logged in");
                       
+                      Message msg = new Message();
+        msg.SendMesages(); 
+                      
                   }else{ System.out.println("Login failed ! verify your credentials");
                           }
                 break;
@@ -109,6 +110,6 @@ public class My_ChatApp {
     scanner.close();
 
     }//https://apastyle.apa.org/blog/how-to-cite-chatgpt
-    
+    // https://github.com/Mbali-28/CHAT-app.git
 
 }
