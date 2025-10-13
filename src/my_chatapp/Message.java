@@ -122,23 +122,36 @@ public class Message {
        
          int numOfMessages = Integer.parseInt(userInput);
        
-       for(int i = 1; i <= numOfMessages; i++){
-           
-           Messagecounter++;  
-           String ID = String.valueOf((int) (Math.random()* 1_000_000_000)); //genrates mesageID
-           
-           String Cellnumber = JOptionPane.showInputDialog("Enter the recipient's numbr (+27)");
-           if (Cellnumber == null || !checkRecipientCell(Cellnumber)){
-               JOptionPane.showMessageDialog(null, "Invalid cell number. \nIt must start with '+27' and be 10 digits long.");
-               continue;
-           }
-       }
-       String textMessage = JOptionPane.showInputDialog("Enter you message (max 250 characters");
-           if (textMessage == null) ;
-           if (textMessage.length()> 250){
-               JOptionPane.showMessageDialog(null, "Your message exceeds specified charactrs by" + (textMessage.length()- 250) + "characters");
-           }
-           
+       for (int i = 1; i <= numOfMessages; i++) {
+
+    Messagecounter++;
+
+    // Generate a message ID
+    String MessageID = String.valueOf((int) (Math.random() * 1_000_000_000));
+
+    // Get recipient's cell number
+    String Cellnumber = JOptionPane.showInputDialog("Enter the recipient's number (+27...)");
+    if (Cellnumber == null || !checkRecipientCell(Cellnumber)) {
+        JOptionPane.showMessageDialog(null, "Invalid cell number.\nIt must start with '+27' and be 12 characters long (including +27).");
+        i--; // Decrease counter so user can retry this message
+        continue;
+    }
+
+    // Get message text
+    String textMessage = JOptionPane.showInputDialog("Enter your message (max 250 characters)");
+    if (textMessage == null) {
+        JOptionPane.showMessageDialog(null, "Message cancelled.");
+        i--; // retry
+        continue;
+    }
+
+    if (textMessage.length() > 250) {
+        JOptionPane.showMessageDialog(null,
+            "Your message exceeds the character limit by " + (textMessage.length() - 250) + " characters.");
+        i--; // retry this message
+        continue;
+    }
+
             String messageHash = createMessageHash(MessageID, textMessage, i);
            
            // message actions tha user will pick from
@@ -184,7 +197,7 @@ public class Message {
                  
            JOptionPane.showMessageDialog(null, "Total messages sent: " + TotalMessages);
           } //END OF FOR LOOP
-        
+    }
 public void printMessages(){ //method displays all the messages that have ben sent so far
         if (allMessages.isEmpty()){
             JOptionPane.showMessageDialog(null, "No mssages have been sent yet");
